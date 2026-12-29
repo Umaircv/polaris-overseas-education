@@ -231,8 +231,8 @@ export default function Home() {
           <h2>Let’s find the direction that feels right.</h2>
           <p>Tell us where you are in your study journey. A Polaris counsellor can help you understand your most suitable next step.</p>
           <div className="contact-links">
-            <a href="tel:+923416934362"><ContactIcon name="phone" />+92 341 6934362</a>
             <a href="tel:+923000756932"><ContactIcon name="phone" />+92 300 0756932</a>
+            <a href="tel:+923416934362"><ContactIcon name="phone" />+92 341 6934362</a>
             <a href="mailto:contact@polarisoverseasedu.com"><ContactIcon name="email" />contact@polarisoverseasedu.com</a>
             <address><ContactIcon name="location" />228C PIA Main Boulevard, Block C, PIA Housing Scheme, Lahore 54770</address>
           </div>
