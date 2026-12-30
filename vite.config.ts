@@ -3,8 +3,8 @@ import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
-// Replace with the Cloudflare D1 database ID before deploying (docs/cloudflare-setup.md).
-const D1_DATABASE_ID = "00000000-0000-4000-8000-000000000000";
+// Cloudflare D1 database "polaris-qr". This ID is not a secret.
+const D1_DATABASE_ID = "a8ce680b-4d93-408f-aa18-8765194bed9c";
 
 const { d1, r2 } = hostingConfig;
 
