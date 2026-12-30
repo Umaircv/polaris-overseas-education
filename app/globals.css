@@ -717,6 +717,8 @@ body:has(.mobile-nav[open]) .whatsapp-float, body:has(.mobile-nav[open]) .pwa-in
 .blog-article-body section p, .article-note p { color: #526b7e; font-size: 14px; line-height: 1.85; }
 .blog-article-body section ul { margin: 25px 0 0; padding: 0; display: grid; gap: 10px; list-style: none; }
 .blog-article-body section li { padding: 13px 16px; border-left: 3px solid var(--gold); background: #f2f8fa; color: #345269; font-size: 12px; }
+.blog-article-body section p + p { margin-top: 18px; }
+.article-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .article-note { padding: 25px; border-radius: 10px; background: #fff4d6; }
 .article-note strong { color: #7d5602; font-size: 9px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
 .article-note p { margin: 10px 0 0; color: #66552e; }

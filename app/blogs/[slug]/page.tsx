@@ -41,6 +41,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 {section.points ? <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
               </section>
             ))}
+            {post.sources ? (
+              <section className="article-sources">
+                <h2>Sources</h2>
+                <ul>{post.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul>
+              </section>
+            ) : null}
             <div className="article-note"><strong>Important</strong><p>Always confirm current requirements, dates and decisions through the relevant university, scholarship provider, embassy or authorised authority.</p></div>
           </div>
         </div>

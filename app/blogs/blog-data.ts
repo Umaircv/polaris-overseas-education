@@ -7,9 +7,32 @@ export type BlogPost = {
   date: string;
   intro: string;
   sections: { heading: string; paragraphs: string[]; points?: string[] }[];
+  sources?: { label: string; url: string }[];
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "ai-job-losses-and-choosing-a-course",
+    category: "Careers & AI",
+    title: "Is AI putting jobs at risk? What students should know before choosing a course",
+    excerpt: "What the evidence says about AI and job losses, which work is most exposed, and how to choose a degree with that in mind.",
+    readTime: "4 min read",
+    date: "December 2026",
+    intro: "Many students and parents ask the same question: will AI take the job I am studying for? Some roles are at real risk, but the evidence points to jobs changing more than jobs disappearing. Here is what current research says and how to use it when you choose a course.",
+    sections: [
+      { heading: "What the numbers say", paragraphs: ["The World Economic Forum's Future of Jobs Report 2025 expects 92 million jobs to be displaced worldwide by 2030 and 170 million new ones to be created. These figures cover every major trend, including the economy, climate and population change, not AI alone.", "For AI and information processing on their own, the same report expects about 9 million jobs to be displaced and 11 million to be created. These are forecasts based largely on employer surveys, so treat them as a direction, not a guarantee."] },
+      { heading: "Which jobs are most exposed", paragraphs: ["The International Labour Organization estimates that one in four workers is in an occupation with some exposure to generative AI. It expects most of these jobs to be transformed rather than removed, because they still need human input.", "Clerical work has the highest exposure. Some highly digital professional and technical jobs have also become more exposed."], points: ["Higher exposure: data entry, routine office administration and other repetitive digital tasks", "Changing quickly: software, finance, media and other computer-based professions", "Often harder to automate: hands-on, in-person and care-based work"] },
+      { heading: "Are graduates already affected?", paragraphs: ["Researchers do not agree yet. Stanford researchers, using US payroll data up to June 2026, found that employment for workers aged 22 to 25 in the most AI-exposed occupations was about 19% lower than if it had kept pace with less exposed work. They describe this as an early signal, not proof that AI is the cause.", "Another study, covering US graduates in summer 2026, found no clear rise in unemployment among recent graduates overall. The sensible reading is that competition for some first jobs may be tougher, so practical experience matters more."] },
+      { heading: "How to choose a course with AI in mind", paragraphs: ["You do not need to avoid a subject you enjoy because of AI, and you do not need to study computer science to be safe. Look for a programme that builds strong subject knowledge and teaches you to use modern tools well."], points: ["Check that modules are current and include digital or data skills", "Prefer courses with internships, placements or real projects", "Look for work that needs judgement, communication and responsibility", "Ask the university for recent graduate employment information", "Check professional licensing rules in the country where you want to work"] },
+      { heading: "Skills worth building in any degree", paragraphs: ["Whatever you study, these skills help you work with AI instead of competing against it. Start before you travel and keep examples of your work."], points: ["Using AI tools responsibly and checking their answers", "Problem solving and critical thinking", "Clear writing, speaking and teamwork in English", "Basic data skills", "Willingness to keep learning after graduation"] },
+    ],
+    sources: [
+      { label: "World Economic Forum: Future of Jobs Report 2025", url: "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" },
+      { label: "International Labour Organization: Generative AI and Jobs, 2025 update", url: "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" },
+      { label: "Stanford Digital Economy Lab: Canaries in the Coal Mine, August 2026 update", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/" },
+      { label: "IZA, September 2026: The Early Impacts of AI on Employment among Recent College Graduates", url: "https://docs.iza.org/dp18945.pdf" },
+    ],
+  },
   {
     slug: "how-to-choose-a-study-abroad-course",
     category: "Course selection",
