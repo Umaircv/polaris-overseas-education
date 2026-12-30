@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { isQrAdminRequest } from "../db/qr-auth";
 
 interface Env {
   ASSETS: Fetcher;
@@ -38,6 +39,22 @@ const worker = {
           return result.response();
         },
       }, allowedWidths);
+    }
+
+    if (/^\/smart-qr(?:[./]|$)/.test(url.pathname)) {
+      if (!(await isQrAdminRequest(request.headers.get("authorization")))) {
+        return new Response("Password required.", {
+          status: 401,
+          headers: {
+            "Cache-Control": "no-store",
+            "WWW-Authenticate": 'Basic realm="Polaris Smart QR", charset="UTF-8"',
+          },
+        });
+      }
+      const response = await handler.fetch(request, env, ctx);
+      const headers = new Headers(response.headers);
+      headers.set("Cache-Control", "private, no-store");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
 
     return handler.fetch(request, env, ctx);

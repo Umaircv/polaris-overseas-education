@@ -148,12 +148,3 @@ export async function getQrDashboard() {
     leads: leadsResult.results ?? [],
   };
 }
-
-export function isQrAdmin(email: string) {
-  const runtimeEnv = env as unknown as { QR_ADMIN_EMAILS?: string };
-  const allowed = (runtimeEnv.QR_ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((item) => item.trim().toLowerCase())
-    .filter(Boolean);
-  return allowed.includes(email.trim().toLowerCase());
-}

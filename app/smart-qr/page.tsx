@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { Brand } from "../site-shell";
-import { chatGPTSignOutPath, requireChatGPTUser } from "../chatgpt-auth";
 import { qrCampaigns } from "../qr-campaigns";
-import { getQrDashboard, isQrAdmin } from "../../db/qr";
+import { getQrDashboard } from "../../db/qr";
+import { isQrAdminRequest } from "../../db/qr-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -26,15 +28,8 @@ function pakistanDateTime(value: string) {
 }
 
 export default async function SmartQrDashboardPage() {
-  const user = await requireChatGPTUser("/smart-qr");
-  if (!isQrAdmin(user.email)) {
-    return (
-      <main className="qr-admin-access">
-        <Brand />
-        <section><span>RESTRICTED</span><h1>This account is not authorised.</h1><p>You are signed in as <strong>{user.email}</strong>. Ask the Polaris administrator to add this email.</p><a href={chatGPTSignOutPath("/smart-qr")}>Sign in with another account</a></section>
-      </main>
-    );
-  }
+  // The Worker sends the password prompt; this check protects the data itself.
+  if (!(await isQrAdminRequest((await headers()).get("authorization")))) notFound();
 
   let data: Awaited<ReturnType<typeof getQrDashboard>> | null = null;
   let unavailable = false;
@@ -55,7 +50,7 @@ export default async function SmartQrDashboardPage() {
 
   return (
     <main className="qr-admin-page">
-      <header className="qr-admin-header"><Brand /><div><span>{user.displayName}</span><a href={chatGPTSignOutPath("/")}>Sign out</a></div></header>
+      <header className="qr-admin-header"><Brand /><div><span>Polaris administrator</span></div></header>
       <section className="qr-admin-intro"><div><p>POLARIS SMART QR</p><h1>Campaign control centre.</h1><span>Create offline-to-online student journeys and see which touchpoints generate enquiries.</span></div><a href="/connect?campaign=master" target="_blank">Open scan experience ↗</a></section>
 
       {unavailable || !data ? <div className="qr-admin-notice"><strong>Analytics are temporarily unavailable.</strong><p>Your QR codes remain usable. Refresh after the database connection is ready.</p></div> : (

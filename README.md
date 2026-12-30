@@ -48,6 +48,8 @@ The domain is registered and managed in Hostinger, while the current website is 
 
 After merging a change into `main`, request deployment of the latest `main` version to publish it at [polarisoverseasedu.com](https://polarisoverseasedu.com).
 
+A move to Cloudflare is being prepared. See [docs/cloudflare-setup.md](docs/cloudflare-setup.md).
+
 ## Main routes
 
 - `/` — Home
