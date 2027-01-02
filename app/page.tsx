@@ -1,7 +1,10 @@
 import EnquiryForm from "./enquiry-form";
 import HomeCourseSearch from "./home-course-search";
 import { SiteFooter, SiteHeader, WhatsAppFloat } from "./site-shell";
-import { countrySlug, destinations, IELTS_DEMO_URL, officialCatalogues, TRACKING_WHATSAPP_URL, WHATSAPP_URL } from "./site-data";
+import type { Metadata } from "next";
+import { scholarships } from "./scholarships/scholarship-data";
+import { daysUntil, pakistanToday, upcomingDeadlines } from "./scholarships/scholarship-status";
+import { countrySlug, destinations, IELTS_DEMO_URL, TRACKING_WHATSAPP_URL, WHATSAPP_URL } from "./site-data";
 
 const faqs = [
   ["When should I start my application?", "Starting early gives you more time to compare programmes, collect documents and meet admission, scholarship and visa timelines. Share your preferred intake and we will help map the right starting point."],
@@ -52,14 +55,19 @@ const popularUniversities = [
   { name: "Aalto University", country: "Finland", flag: "/polaris/flags/fi.png" },
 ];
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const dynamic = "force-dynamic";
+
 export default function Home() {
+  const today = pakistanToday();
+  const deadlines = upcomingDeadlines(scholarships, today, 4);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    name: "Polaris Overseas Education",
+    name: "Polaris Global Education Center",
     url: "https://polarisoverseasedu.com",
     email: "contact@polarisoverseasedu.com",
-    telephone: "+92 341 6934362",
+    telephone: ["+92 300 0756932", "+92 341 6934362"],
     slogan: "Your North Star to Global Education",
     address: {
       "@type": "PostalAddress",
@@ -74,9 +82,16 @@ export default function Home() {
     ],
   };
 
+  const faqData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  };
+
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
       <SiteHeader />
 
       <section className="hero hero-v2" id="top">
@@ -93,7 +108,6 @@ export default function Home() {
             <a className="button button-secondary" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><span>Free counselling</span><i aria-hidden="true">↗</i></a>
             <a className="button button-secondary" href="/scholarships"><span>Find scholarships</span><i aria-hidden="true">↗</i></a>
             <a className="button button-secondary" href={IELTS_DEMO_URL}><span>Book IELTS demo</span><i aria-hidden="true">↗</i></a>
-            <a className="button button-secondary tracking-button" href="#application-tracking"><span>Application tracking</span><small>Portal soon</small></a>
           </div>
           <div className="hero-proof">
             <span><b>01</b> Profile-led advice</span>
@@ -120,6 +134,32 @@ export default function Home() {
           <span key={item}><i aria-hidden="true">✦</i>{item}</span>
         ))}
       </section>
+
+      {deadlines.length ? (
+        <section className="deadline-section" aria-labelledby="deadline-title">
+          <div className="deadline-heading">
+            <div>
+              <p className="eyebrow dark"><span /> Scholarship deadlines</p>
+              <h2 id="deadline-title">Closing next.</h2>
+            </div>
+            <p>Upcoming scholarship dates for students applying from Pakistan. Always confirm on the official source before you apply.</p>
+          </div>
+          <div className="deadline-list">
+            {deadlines.map((item) => {
+              const notOpenYet = item.opensISO && item.opensISO > today;
+              const days = daysUntil(item.deadlineISO!, today);
+              return (
+                <a key={item.id} href={`/scholarships?country=${encodeURIComponent(item.country)}#scholarship-results`}>
+                  <img src={item.flag} alt="" decoding="async" />
+                  <span className="deadline-name"><strong>{item.name}</strong><small>{item.country} · {(item.deadlineLevels ?? item.levels).join(", ")}</small></span>
+                  <span className="deadline-date"><strong>{formatDay(item.deadlineISO!)}</strong><small>{notOpenYet ? `Opens ${formatDay(item.opensISO!)}` : days === 0 ? "Closes today" : days === 1 ? "1 day left" : `${days} days left`}</small></span>
+                </a>
+              );
+            })}
+          </div>
+          <a className="section-page-link" href="/scholarships">See all {scholarships.length} scholarships <span aria-hidden="true">↗</span></a>
+        </section>
+      ) : null}
 
       <section className="why-choose-section" id="why-choose-us">
         <div className="why-choose-heading">
@@ -149,11 +189,11 @@ export default function Home() {
         <div className="destination-flag-grid">
           {destinations.map((destination) => (
             <article className="destination-flag-card" key={destination.country}>
-              <img className="country-flag" src={destination.flagImage} alt={`${destination.country} national flag`} loading="lazy" decoding="async" />
+              <img className="country-flag" src={destination.flagImage} alt={`${destination.country} national flag`} decoding="async" />
               <small>{destination.code} · STUDY IN</small>
               <h3>{destination.country}</h3>
               <p>{destination.note}</p>
-              <a href={`/course-finder#${countrySlug(destination.country)}`} aria-label={`Find official courses in ${destination.country}`}>Explore official source <span aria-hidden="true">↗</span></a>
+              <a href={`/course-finder#${countrySlug(destination.country)}`} aria-label={`Find official courses in ${destination.country}`}>Find courses <span aria-hidden="true">↗</span></a>
             </article>
           ))}
         </div>
@@ -175,8 +215,7 @@ export default function Home() {
         <div className="tracking-copy">
           <p className="eyebrow dark"><span /> Transparent from day one</p>
           <h2>Know exactly where your application stands.</h2>
-          <p>Our dedicated student tracking portal is coming soon. Until launch, Polaris students can request a clear WhatsApp status update at every stage.</p>
-          <div className="tracking-status"><i aria-hidden="true" /> Student Portal · In development</div>
+          <p>Polaris students can ask for a WhatsApp status update at any stage, from profile review to the visa decision.</p>
           <a className="button button-dark" href={TRACKING_WHATSAPP_URL} target="_blank" rel="noreferrer">Request application update <span aria-hidden="true">↗</span></a>
         </div>
         <div className="tracking-journey" aria-label="Application tracking stages">
@@ -188,27 +227,6 @@ export default function Home() {
           ].map(([number, title, text], index) => (
             <article key={number} className={index < 2 ? "is-active" : ""}><span>{number}</span><div><strong>{title}</strong><small>{text}</small></div><i aria-hidden="true">{index < 2 ? "✓" : "○"}</i></article>
           ))}
-        </div>
-      </section>
-
-      <section className="finder-feature-section">
-        <div className="finder-feature-copy">
-          <p className="eyebrow dark"><span /> Polaris Course Finder</p>
-          <h2>Search smarter before you apply.</h2>
-          <p>Search programmes directly through the official national catalogue for each destination, then ask Polaris to verify requirements and guide your application.</p>
-          <ul>
-            <li><span>✓</span> Ten authoritative official catalogues</li>
-            <li><span>✓</span> Direct links to official programme sources</li>
-            <li><span>✓</span> Eligibility checks through WhatsApp</li>
-          </ul>
-          <a className="button button-dark" href="/course-finder">Open Course Finder <span>↗</span></a>
-        </div>
-        <div className="finder-demo" aria-label="Official course catalogue sources">
-          <div className="demo-top"><span>Live Course Sources</span><small>OFFICIAL CATALOGUES</small></div>
-          {officialCatalogues.slice(5, 8).map((source) => (
-            <article key={source.country}><img className="demo-flag" src={source.flagImage} alt={`${source.country} flag`} loading="lazy" decoding="async" /><div><small>{source.country}</small><h3>{source.source}</h3><p>{source.stat}</p></div><span>↗</span></article>
-          ))}
-          <a href="/course-finder">Open all ten live catalogues →</a>
         </div>
       </section>
 
@@ -247,6 +265,10 @@ export default function Home() {
   );
 }
 
+function formatDay(iso: string) {
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+}
+
 function ContactIcon({ name }: { name: "phone" | "email" | "location" }) {
   return (
     <span className="contact-icon" aria-hidden="true">
@@ -270,7 +292,7 @@ function UniversityMarquee({ items, reverse = false }: { items: typeof popularUn
       <div className={`university-track${reverse ? " reverse" : ""}`}>
         {loopItems.map((university, index) => (
           <a href={`/course-finder#${countrySlug(university.country)}`} className="university-mark" key={`${university.name}-${index}`}>
-            <img src={university.flag} alt="" loading="lazy" decoding="async" />
+            <img src={university.flag} alt="" decoding="async" />
             <span><strong>{university.name}</strong><small>{university.country}</small></span>
           </a>
         ))}

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { ContactCta, InnerPage, PageHero, SectionIntro } from "../page-chrome";
 
-export const metadata: Metadata = {
-  title: "Student Services",
-  description: "Explore Polaris study abroad counselling, scholarship guidance and IELTS preparation services.",
-};
+export const metadata = pageMeta(
+  "Student Services",
+  "Explore Polaris study abroad counselling, scholarship guidance and IELTS preparation services.",
+  "/services",
+);
 
 const serviceRoutes = [
   { number: "01", title: "Study Abroad", text: "Profile-led counselling, course selection, applications, visa assistance and pre-departure support.", href: "/services/study-abroad", action: "Explore study abroad" },

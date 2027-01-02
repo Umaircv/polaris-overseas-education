@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import EnquiryForm from "../enquiry-form";
 import { InnerPage, PageHero, SectionIntro } from "../page-chrome";
 import { WHATSAPP_URL } from "../site-data";
 
-export const metadata: Metadata = {
-  title: "Our Office in Lahore",
-  description: "Contact Polaris Global Education Center at 228C PIA Main Boulevard, Lahore. Get phone, email, WhatsApp, map and directions.",
-};
+export const metadata = pageMeta(
+  "Our Office in Lahore",
+  "Contact Polaris Global Education Center at 228C PIA Main Boulevard, Lahore. Get phone, email, WhatsApp, map and directions.",
+  "/our-office",
+);
 
 const mapQuery = "228C PIA Main Boulevard, Block C, PIA Housing Scheme, Lahore 54770";
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`;

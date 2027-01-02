@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactCta, InnerPage } from "../../page-chrome";
+import { pageMeta } from "../../page-meta";
 import { blogPosts } from "../blog-data";
 
 export function generateStaticParams() {
@@ -10,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
-  return post ? { title: post.title, description: post.excerpt } : {};
+  return post ? pageMeta(post.title, post.excerpt, `/blogs/${post.slug}`, "article") : {};
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {

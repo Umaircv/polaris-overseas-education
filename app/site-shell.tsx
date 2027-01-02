@@ -109,7 +109,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-legal">
-        <p>© 2026 Polaris Global Education Center. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Polaris Global Education Center. All rights reserved.</p>
         <p>Admissions, scholarships and visas remain subject to the decisions of relevant institutions and authorities. Polaris is not a university or degree-awarding institution.</p>
         <a href="https://polarisoverseasedu.com">polarisoverseasedu.com</a>
       </div>

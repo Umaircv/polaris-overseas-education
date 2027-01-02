@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../page-meta";
 import { ServicePage } from "../service-page";
 
-export const metadata: Metadata = {
-  title: "Scholarship Guidance",
-  description: "Scholarship search, eligibility review and application guidance across ten Polaris study destinations.",
-};
+export const metadata = pageMeta(
+  "Scholarship Guidance",
+  "Scholarship search, eligibility review and application guidance across ten Polaris study destinations.",
+  "/services/scholarships",
+);
 
 export default function ScholarshipsPage() {
   return (

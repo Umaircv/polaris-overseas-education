@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { ContactCta, InnerPage, PageHero, SectionIntro } from "../page-chrome";
 import { blogPosts } from "./blog-data";
 
-export const metadata: Metadata = {
-  title: "Study Abroad Blogs",
-  description: "Practical study abroad guidance on course selection, admissions, scholarships, IELTS and student visas.",
-};
+export const metadata = pageMeta(
+  "Study Abroad Blogs",
+  "Practical study abroad guidance on course selection, admissions, scholarships, IELTS and student visas.",
+  "/blogs",
+);
 
 export default function BlogsPage() {
   const [featured, ...posts] = blogPosts;

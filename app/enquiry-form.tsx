@@ -13,7 +13,7 @@ export default function EnquiryForm() {
     const destination = String(form.get("destination") || "Not decided");
     const message = String(form.get("message") || "").trim();
     const text = [
-      "Hello Polaris Overseas Education, I would like a free counselling session.",
+      "Hello Polaris Global Education Center, I would like a free counselling session.",
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Study level: ${level}`,
@@ -60,7 +60,7 @@ export default function EnquiryForm() {
         </label>
       </div>
       <label>
-        Your question <small>(optional)</small>
+        <span>Your question <small>(optional)</small></span>
         <textarea name="message" rows={3} placeholder="Tell us about your plans" />
       </label>
       <button type="submit">Continue on WhatsApp <span aria-hidden="true">↗</span></button>

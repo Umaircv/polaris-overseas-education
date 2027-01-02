@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { InnerPage } from "../page-chrome";
 import IeltsBookingForm from "./ielts-booking-form";
 
-export const metadata: Metadata = {
-  title: "Book a Free IELTS Demo",
-  description: "Choose an IELTS demo class date and time, share your preparation goals and confirm your booking with Polaris Global Education Center on WhatsApp.",
-};
+export const metadata = pageMeta(
+  "Book a Free IELTS Demo",
+  "Choose an IELTS demo class date and time, share your preparation goals and confirm your booking with Polaris Global Education Center on WhatsApp.",
+  "/book-ielts-demo",
+);
 
 export default function BookIeltsDemoPage() {
   return (

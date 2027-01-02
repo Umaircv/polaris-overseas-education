@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../page-meta";
 import { ServicePage } from "../service-page";
 
-export const metadata: Metadata = {
-  title: "IELTS Preparation",
-  description: "IELTS preparation, English language and spoken English training with a free demo class at Polaris Global Education Center.",
-};
+export const metadata = pageMeta(
+  "IELTS Preparation",
+  "IELTS preparation, English language and spoken English training with a free demo class at Polaris Global Education Center.",
+  "/services/ielts-preparation",
+);
 
 export default function IeltsPage() {
   return (

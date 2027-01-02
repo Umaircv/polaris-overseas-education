@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     title: "Polaris Global",
   },
   formatDetection: { telephone: false },
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "https://polarisoverseasedu.com",
@@ -34,14 +33,14 @@ export const metadata: Metadata = {
     title: "Polaris Global Education Center | Find Your Course",
     description:
       "Personalised guidance for international education, university admissions, scholarships, student visas and language training.",
-    images: [{ url: "/og.png", width: 1731, height: 909, alt: "Polaris Global Education Center — Find Your Course. Follow Your North Star." }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Polaris Global Education Center — Find Your Course. Follow Your North Star." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Polaris Global Education Center | Find Your Course",
     description:
       "Personalised guidance for international education, university admissions, scholarships, student visas and language training.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../page-meta";
 import { ServicePage } from "../service-page";
 
-export const metadata: Metadata = {
-  title: "Study Abroad Counselling",
-  description: "Personalised overseas education counselling, university selection, application and student visa support from Polaris Global Education Center.",
-};
+export const metadata = pageMeta(
+  "Study Abroad Counselling",
+  "Personalised overseas education counselling, university selection, application and student visa support from Polaris Global Education Center.",
+  "/services/study-abroad",
+);
 
 export default function StudyAbroadPage() {
   return (

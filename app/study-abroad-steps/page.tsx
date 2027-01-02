@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { ContactCta, InnerPage, PageHero, SectionIntro } from "../page-chrome";
 
-export const metadata: Metadata = {
-  title: "Study Abroad Steps",
-  description: "Follow the study abroad journey from profile review and course selection to applications, visa and departure.",
-};
+export const metadata = pageMeta(
+  "Study Abroad Steps",
+  "Follow the study abroad journey from profile review and course selection to applications, visa and departure.",
+  "/study-abroad-steps",
+);
 
 const journey = [
   ["01", "Profile review", "We understand your academics, budget, goals, preferred destination and intake."],

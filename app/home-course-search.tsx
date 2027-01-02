@@ -4,9 +4,8 @@ import { useState, type FormEvent } from "react";
 import { countrySlug, destinations } from "./site-data";
 
 const tabCopy = {
-  Courses: ["Select discipline", "Select qualification", "Select destination"],
-  Universities: ["Select subject area", "Select qualification", "Select destination"],
-  Scholarships: ["Select discipline", "Select qualification", "Select destination"],
+  Courses: ["Subject", "Qualification", "Destination"],
+  Scholarships: ["Subject", "Qualification", "Destination"],
 };
 
 export default function HomeCourseSearch() {
@@ -16,12 +15,19 @@ export default function HomeCourseSearch() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const country = String(data.get("country") || "");
+    const level = String(data.get("level") || "");
+    const discipline = String(data.get("discipline") || "");
+    const params = new URLSearchParams();
+    if (country) params.set("country", country);
+    if (level) params.set("level", level);
     if (tab === "Scholarships") {
-      window.location.href = country ? `/scholarships?country=${encodeURIComponent(country)}` : "/scholarships";
+      const query = params.toString();
+      window.location.href = `/scholarships${query ? `?${query}` : ""}#scholarship-results`;
       return;
     }
-    const countryAnchor = country ? `#${countrySlug(country)}` : "";
-    window.location.href = `/course-finder${countryAnchor}`;
+    if (discipline) params.set("discipline", discipline);
+    const query = params.toString();
+    window.location.href = `/course-finder${query ? `?${query}` : ""}${country ? `#${countrySlug(country)}` : ""}`;
   }
 
   return (
@@ -33,8 +39,8 @@ export default function HomeCourseSearch() {
           </button>
         ))}
       </div>
-      <form className="finder-fields" onSubmit={submit}>
-        <label>
+      <form className={`finder-fields${tab === "Scholarships" ? " is-two" : ""}`} onSubmit={submit}>
+        {tab === "Courses" ? <label>
           <span>{tabCopy[tab][0]}</span>
           <select name="discipline" defaultValue="">
             <option value="">All disciplines</option>
@@ -44,7 +50,7 @@ export default function HomeCourseSearch() {
             <option>Health & Medicine</option>
             <option>Arts & Humanities</option>
           </select>
-        </label>
+        </label> : null}
         <label>
           <span>{tabCopy[tab][1]}</span>
           <select name="level" defaultValue="">
@@ -63,7 +69,7 @@ export default function HomeCourseSearch() {
             {destinations.map((destination) => <option key={destination.country}>{destination.country}</option>)}
           </select>
         </label>
-        <button type="submit"><span aria-hidden="true">⌕</span> Search</button>
+        <button type="submit">Search</button>
       </form>
     </div>
   );

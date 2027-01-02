@@ -1,22 +1,30 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { scholarshipCountries, scholarships, type Scholarship } from "./scholarship-data";
+import { scholarshipCountries, scholarships as records, type Scholarship } from "./scholarship-data";
+import { statusOn } from "./scholarship-status";
 
 const levels = ["Associate", "Bachelor's", "Master's", "PhD", "Research", "Language"];
 const fundingTypes = ["Fully funded", "Tuition + stipend", "Tuition waiver", "Needs-based", "Varies"];
 
-export default function ScholarshipFinder() {
+const FIRST_RESULTS = 8;
+
+export default function ScholarshipFinder({ today }: { today: string }) {
+  const scholarships = useMemo(() => records.map((item) => ({ ...item, status: statusOn(item, today) })), [today]);
   const [country, setCountry] = useState("");
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
   const [funding, setFunding] = useState("");
   const [status, setStatus] = useState("");
   const [sort, setSort] = useState("deadline");
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    const requestedCountry = new URLSearchParams(window.location.search).get("country");
+    const params = new URLSearchParams(window.location.search);
+    const requestedCountry = params.get("country");
+    const requestedLevel = params.get("level");
     if (requestedCountry && scholarshipCountries.some((item) => item.name === requestedCountry)) setCountry(requestedCountry);
+    if (requestedLevel && levels.includes(requestedLevel)) setLevel(requestedLevel);
   }, []);
 
   const results = useMemo(() => {
@@ -39,7 +47,7 @@ export default function ScholarshipFinder() {
       if (sort === "status") return statusWeight(a.status) - statusWeight(b.status) || deadlineWeight(a) - deadlineWeight(b);
       return deadlineWeight(a) - deadlineWeight(b) || statusWeight(a.status) - statusWeight(b.status);
     });
-  }, [country, funding, level, query, sort, status]);
+  }, [country, funding, level, query, scholarships, sort, status]);
 
   const reset = () => {
     setCountry("");
@@ -58,7 +66,7 @@ export default function ScholarshipFinder() {
           <h2 id="scholarship-finder-title">Find your scholarship route.</h2>
           <p>Filter major current and upcoming opportunities. Open any card for eligibility, documents, benefits and application steps.</p>
         </div>
-        <div className="scholarship-verified-mark"><span aria-hidden="true">✓</span><div><strong>Source checked</strong><small>20 October 2026</small></div></div>
+        <div className="scholarship-verified-mark"><span aria-hidden="true">✓</span><div><strong>Latest update</strong><small>2 January 2027</small></div></div>
       </div>
 
       <div className="scholarship-country-filter" aria-label="Filter scholarships by country">
@@ -69,7 +77,7 @@ export default function ScholarshipFinder() {
           const count = scholarships.filter((scholarship) => scholarship.country === item.name).length;
           return (
             <button className={country === item.name ? "is-active" : ""} type="button" key={item.name} onClick={() => setCountry(item.name)} aria-pressed={country === item.name}>
-              <img src={item.flag} alt={`${item.name} national flag`} /><strong>{item.name}</strong><small>{count} opportunities</small>
+              <img src={item.flag} alt={`${item.name} national flag`} /><strong>{item.name}</strong><small>{count} {count === 1 ? "opportunity" : "opportunities"}</small>
             </button>
           );
         })}
@@ -80,9 +88,9 @@ export default function ScholarshipFinder() {
           <span>Search scholarship or provider</span>
           <span className="scholarship-input-wrap"><SearchIcon /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. DAAD, Eiffel, Master's" /></span>
         </label>
-        <ScholarshipSelect label="Study level" value={level} onChange={setLevel} options={levels} />
-        <ScholarshipSelect label="Funding" value={funding} onChange={setFunding} options={fundingTypes} />
-        <ScholarshipSelect label="Application status" value={status} onChange={setStatus} options={["Open", "Closing soon", "Coming soon", "Closed"]} />
+        <ScholarshipSelect label="Study level" all="All levels" value={level} onChange={setLevel} options={levels} />
+        <ScholarshipSelect label="Funding" all="All funding" value={funding} onChange={setFunding} options={fundingTypes} />
+        <ScholarshipSelect label="Application status" all="Any status" value={status} onChange={setStatus} options={["Open", "Closing soon", "Coming soon", "Closed"]} />
         <button className="scholarship-reset" type="button" onClick={reset}>Reset all</button>
       </div>
 
@@ -92,9 +100,12 @@ export default function ScholarshipFinder() {
       </div>
 
       {results.length ? (
+        <>
         <div className="scholarship-results-grid">
-          {results.map((item) => <ScholarshipCard item={item} key={item.id} />)}
+          {(showAll ? results : results.slice(0, FIRST_RESULTS)).map((item) => <ScholarshipCard item={item} key={item.id} />)}
         </div>
+        {!showAll && results.length > FIRST_RESULTS ? <button className="scholarship-show-all" type="button" onClick={() => setShowAll(true)}>Show all {results.length} scholarships</button> : null}
+        </>
       ) : (
         <div className="scholarship-empty-state"><span aria-hidden="true">✦</span><h3>No exact match found.</h3><p>Widen one filter or reset the search. A Polaris counsellor can also check institution-specific funding for your profile.</p><button type="button" onClick={reset}>Reset filters</button></div>
       )}
@@ -122,6 +133,7 @@ function ScholarshipCard({ item }: { item: Scholarship }) {
       </div>
       <div className="scholarship-tags"><span>{item.fundingType}</span>{item.levels.map((itemLevel) => <span key={itemLevel}>{itemLevel}</span>)}</div>
       <div className="scholarship-deadline"><CalendarIcon /><div><small>Application deadline</small><strong>{item.deadlineLabel}</strong></div></div>
+      {item.notOpenToPakistan ? <p className="scholarship-country-alert">Not open to applicants with only Pakistani citizenship in this round.</p> : null}
 
       <details className="scholarship-details">
         <summary><span>View full scholarship details</span><i aria-hidden="true">+</i></summary>
@@ -135,6 +147,7 @@ function ScholarshipCard({ item }: { item: Scholarship }) {
           <ol>{item.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol>
         </div>
         {item.note ? <p className="scholarship-card-note"><strong>Important:</strong> {item.note}</p> : null}
+        <p className="scholarship-checked">{item.checkedOn ? `Checked on the official source: ${item.checkedOn}` : "Last reviewed: October 2026. Confirm on the official source."}</p>
       </details>
 
       <div className="scholarship-card-actions">
@@ -149,8 +162,8 @@ function DetailList({ icon, title, items }: { icon: ReactNode; title: string; it
   return <section><div>{icon}<h4>{title}</h4></div><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
 }
 
-function ScholarshipSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) {
-  return <label><span>{label}</span><select value={value} onChange={(event) => onChange(event.target.value)}><option value="">All {label.toLowerCase()}</option>{options.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>;
+function ScholarshipSelect({ label, all, value, onChange, options }: { label: string; all: string; value: string; onChange: (value: string) => void; options: string[] }) {
+  return <label><span>{label}</span><select value={value} onChange={(event) => onChange(event.target.value)}><option value="">{all}</option>{options.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>;
 }
 
 function statusWeight(status: Scholarship["status"]) {

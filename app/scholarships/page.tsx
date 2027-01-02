@@ -1,15 +1,20 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { InnerPage } from "../page-chrome";
 import ScholarshipFinder from "./scholarship-finder";
 import { scholarships } from "./scholarship-data";
+import { pakistanToday, statusOn } from "./scholarship-status";
 
-export const metadata: Metadata = {
-  title: "Scholarship Finder",
-  description: "Find official-source scholarships across ten Polaris study destinations. Filter deadlines, funding, study level, eligibility and required documents.",
-};
+export const dynamic = "force-dynamic";
+
+export const metadata = pageMeta(
+  "Scholarship Finder",
+  "Find official-source scholarships across ten Polaris study destinations. Filter deadlines, funding, study level, eligibility and required documents.",
+  "/scholarships",
+);
 
 export default function ScholarshipsPortalPage() {
-  const openCount = scholarships.filter((item) => item.status === "Open" || item.status === "Closing soon").length;
+  const today = pakistanToday();
+  const openCount = scholarships.filter((item) => ["Open", "Closing soon"].includes(statusOn(item, today))).length;
   return (
     <InnerPage>
       <section className="scholarship-portal-hero">
@@ -23,15 +28,15 @@ export default function ScholarshipsPortalPage() {
         </div>
         <aside className="scholarship-hero-board" aria-label="Scholarship finder summary">
           <div className="scholarship-board-orbit" aria-hidden="true"><span>✦</span><i /><i /><i /></div>
-          <p>Live opportunity radar</p>
+          <p>Applications right now</p>
           <strong>{openCount}</strong>
           <h2>Open or closing soon</h2>
           <div>{["IT", "FR", "DE", "TR", "CN", "SE", "AT", "CY", "MY", "FI"].map((code) => <span key={code}>{code}</span>)}</div>
-          <small>Data review: 20 October 2026</small>
+          <small>Latest update: 2 January 2027</small>
         </aside>
       </section>
 
-      <ScholarshipFinder />
+      <ScholarshipFinder today={today} />
 
       <section className="scholarship-method-section">
         <div><p className="eyebrow dark"><span /> How to use this portal</p><h2>Shortlist here.<br />Confirm at the source.</h2></div>

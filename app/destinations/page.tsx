@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import { ContactCta, InnerPage, PageHero, SectionIntro } from "../page-chrome";
 import { countrySlug, destinations } from "../site-data";
 
-export const metadata: Metadata = {
-  title: "Study Destinations",
-  description: "Explore ten study destinations across Europe and Asia with Polaris Global Education Center.",
-};
+export const metadata = pageMeta(
+  "Study Destinations",
+  "Explore ten study destinations across Europe and Asia with Polaris Global Education Center.",
+  "/destinations",
+);
 
 const destinationHighlights: Record<string, string[]> = {
   Italy: ["Historic public universities", "English-taught options", "Regional scholarship routes"],
@@ -48,11 +49,11 @@ export default function DestinationsPage() {
               <h2>{destination.country}</h2>
               <p>{destination.note}</p>
               <ul>{destinationHighlights[destination.country].map((item) => <li key={item}>{item}</li>)}</ul>
-              <a href={`/course-finder#${countrySlug(destination.country)}`}>Open official source for {destination.country} <span aria-hidden="true">↗</span></a>
+              <a href={`/course-finder#${countrySlug(destination.country)}`}>Find courses in {destination.country} <span aria-hidden="true">↗</span></a>
             </article>
           ))}
         </div>
-        <p className="destination-photo-credits">New destination photography via Wikimedia Commons: {newPhotoCredits.map(([country, author, url], index) => <span key={country}>{index ? " · " : ""}<a href={url} target="_blank" rel="noreferrer">{country} — {author}</a></span>)}.</p>
+        <p className="destination-photo-credits">Photography via Wikimedia Commons: {newPhotoCredits.map(([country, author, url], index) => <span key={country}>{index ? " · " : ""}<a href={url} target="_blank" rel="noreferrer">{country} — {author}</a></span>)}.</p>
       </section>
       <ContactCta title="Not sure which country fits you?" text="Share your academics, budget and preferred study field. We will help you compare realistic destination routes." />
     </InnerPage>
