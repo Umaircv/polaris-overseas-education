@@ -147,7 +147,7 @@ function ScholarshipCard({ item }: { item: Scholarship }) {
           <ol>{item.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol>
         </div>
         {item.note ? <p className="scholarship-card-note"><strong>Important:</strong> {item.note}</p> : null}
-        <p className="scholarship-checked">{item.checkedOn ? `Checked on the official source: ${item.checkedOn}` : "Last reviewed: October 2026. Confirm on the official source."}</p>
+        <p className="scholarship-checked">{item.checkedOn ? `Checked on the official source: ${item.checkedOn}` : "Confirm dates and rules on the official source before you apply."}</p>
       </details>
 
       <div className="scholarship-card-actions">

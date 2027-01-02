@@ -474,7 +474,6 @@ export const scholarships: Scholarship[] = [
     steps: ["Apply on the HEC scholarship portal", "Apply on the CSC portal: Type A, agency number 5861", "Check that both applications show as submitted, not saved", "Follow HEC messages about the next stage"],
     officialUrl: "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
     sourceLabel: "HEC Pakistan announcement",
-    checkedOn: "2 January 2027",
     note: "Applying on only one of the two portals is not accepted.",
   },
   {
