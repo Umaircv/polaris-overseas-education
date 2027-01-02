@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialLinks } from "../social-links";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { campaignName } from "../qr-campaigns";
 import { destinations } from "../site-data";
@@ -200,7 +201,7 @@ export default function SmartQrHub() {
 
       <footer className="smart-qr-footer">
         <div><strong>Need immediate help?</strong><a href="https://wa.me/923000756932" onClick={() => trackAction("direct_whatsapp")}>WhatsApp +92 300 0756932</a></div>
-        <div className="smart-qr-social"><a href="https://www.instagram.com/polarisoverseaseducation" target="_blank" rel="noreferrer" onClick={() => trackAction("instagram")}>Instagram</a><a href="https://www.facebook.com/polarisoverseaseducation" target="_blank" rel="noreferrer" onClick={() => trackAction("facebook")}>Facebook</a><a href="mailto:contact@polarisoverseasedu.com" onClick={() => trackAction("email")}>Email</a></div>
+        <div className="smart-qr-social"><SocialLinks onSelect={trackAction} /><a href="mailto:contact@polarisoverseasedu.com" onClick={() => trackAction("email")}>Email</a></div>
         <small>Your details are used only for your enquiry and counsellor follow-up.</small>
       </footer>
     </main>

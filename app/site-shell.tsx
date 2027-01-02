@@ -1,3 +1,4 @@
+import { SocialLinks } from "./social-links";
 import { countrySlug, destinations, WHATSAPP_URL } from "./site-data";
 
 const navItems = [
@@ -76,16 +77,7 @@ export function SiteFooter() {
         <div className="footer-brand-column">
           <Brand footer />
           <p>Your North Star to Global Education</p>
-          <div className="social-links">
-            <a href="https://www.facebook.com/polarisoverseaseducation?mibextid=ZbWKwL" target="_blank" rel="noreferrer" aria-label="Polaris on Facebook">
-              <span className="social-icon facebook-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.5c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.3l-.5 3.5h-2.8V24c5.8-.9 10.2-5.9 10.2-11.9Z" /></svg></span>
-              Facebook
-            </a>
-            <a href="https://www.instagram.com/polarisoverseaseducation?utm_source=qr&igsi=cXA3cGFseHU2czQx" target="_blank" rel="noreferrer" aria-label="Polaris on Instagram">
-              <span className="social-icon instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.3" /><circle cx="12" cy="12" r="4.5" /><circle cx="18.1" cy="5.9" r="1.2" className="solid-dot" /></svg></span>
-              Instagram
-            </a>
-          </div>
+          <SocialLinks />
         </div>
         <div className="footer-links-column">
           <strong>Explore</strong>

@@ -1,6 +1,7 @@
 import { pageMeta } from "../page-meta";
 import EnquiryForm from "../enquiry-form";
 import { InnerPage, PageHero, SectionIntro } from "../page-chrome";
+import { SocialLinks, socialUrls } from "../social-links";
 import { WHATSAPP_URL } from "../site-data";
 
 export const metadata = pageMeta(
@@ -27,6 +28,7 @@ export default function OurOfficePage() {
       postalCode: "54770",
       addressCountry: "PK",
     },
+    sameAs: socialUrls,
   };
 
   return (
@@ -48,6 +50,8 @@ export default function OurOfficePage() {
           <a href="mailto:contact@polarisoverseasedu.com"><span>EMAIL</span><strong>contact@polarisoverseasedu.com</strong><small>Send your question and contact details</small><i aria-hidden="true">↗</i></a>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer"><span>WHATSAPP</span><strong>Free counselling</strong><small>Start a conversation on WhatsApp</small><i aria-hidden="true">↗</i></a>
         </div>
+        <h2 className="social-cards-title">Follow Polaris</h2>
+        <SocialLinks cards />
       </section>
 
       <section className="office-map-section">

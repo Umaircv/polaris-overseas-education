@@ -2,6 +2,7 @@ import EnquiryForm from "./enquiry-form";
 import HomeCourseSearch from "./home-course-search";
 import { SiteFooter, SiteHeader, WhatsAppFloat } from "./site-shell";
 import type { Metadata } from "next";
+import { socialUrls } from "./social-links";
 import { scholarships } from "./scholarships/scholarship-data";
 import { daysUntil, pakistanToday, upcomingDeadlines } from "./scholarships/scholarship-status";
 import { countrySlug, destinations, IELTS_DEMO_URL, TRACKING_WHATSAPP_URL, WHATSAPP_URL } from "./site-data";
@@ -76,10 +77,7 @@ export default function Home() {
       postalCode: "54770",
       addressCountry: "PK",
     },
-    sameAs: [
-      "https://www.facebook.com/polarisoverseaseducation",
-      "https://www.instagram.com/polarisoverseaseducation",
-    ],
+    sameAs: socialUrls,
   };
 
   const faqData = {
